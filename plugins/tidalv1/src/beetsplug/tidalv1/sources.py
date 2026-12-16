@@ -28,7 +28,7 @@ class TidalV1(Backend):
                 threshold=_config_value("match_threshold", 0.78, float),
             )
         except (TidalAuthError, TidalAPIError, requests.RequestException) as exc:
-            cast(Any, self).warn("{}", exc)
+            self._log.warning("{}: {}", type(self).__name__, exc)
             return None
 
         if not result:
