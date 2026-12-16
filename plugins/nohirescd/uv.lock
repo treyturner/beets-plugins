@@ -4,7 +4,8 @@ requires-python = ">=3.11, <3.15"
 resolution-markers = [
     "python_full_version >= '3.13'",
     "python_full_version == '3.12.*'",
-    "python_full_version < '3.12'",
+    "python_full_version >= '3.11.5' and python_full_version < '3.12'",
+    "python_full_version < '3.11.5'",
 ]
 
 [[package]]
@@ -74,14 +75,16 @@ wheels = [
 name = "beets"
 version = "2.14.1"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version < '3.11.5'",
+]
 dependencies = [
     { name = "colorama", marker = "sys_platform == 'win32'" },
-    { name = "confuse" },
+    { name = "confuse", version = "2.2.1", source = { registry = "https://pypi.org/simple" } },
     { name = "jellyfish" },
     { name = "lap" },
     { name = "mediafile" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
-    { name = "numpy", version = "2.5.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" } },
     { name = "packaging" },
     { name = "platformdirs" },
     { name = "pyyaml" },
@@ -96,11 +99,42 @@ wheels = [
 ]
 
 [[package]]
+name = "beets"
+version = "2.15.0"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.13'",
+    "python_full_version == '3.12.*'",
+    "python_full_version >= '3.11.5' and python_full_version < '3.12'",
+]
+dependencies = [
+    { name = "colorama", marker = "sys_platform == 'win32'" },
+    { name = "confuse", version = "2.3.1", source = { registry = "https://pypi.org/simple" } },
+    { name = "jellyfish" },
+    { name = "lap" },
+    { name = "mediafile" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "packaging" },
+    { name = "platformdirs" },
+    { name = "pyyaml" },
+    { name = "requests" },
+    { name = "requests-ratelimiter" },
+    { name = "typing-extensions" },
+    { name = "unidecode" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/bd/ac/11d73d5dec2255bf4eeb6dbdecd80b6f14578c89f7d0f47b7484961b5501/beets-2.15.0.tar.gz", hash = "sha256:667ef8da61e2ca3c61ecfeac7bed6312d1576449f5c984f2156fbc3586202f32", size = 2521625, upload-time = "2026-12-06T16:53:20.071Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/46/43/9ddf6392071e977d81faafe761f027302b57b27280fef62a55b0b81c135b/beets-2.15.0-py3-none-any.whl", hash = "sha256:db8ff6f6db3b9214e6e33ff5e18b2a44813a3bc2cbc7ed8bc78ec81ade150bb1", size = 658998, upload-time = "2026-12-06T16:53:17.226Z" },
+]
+
+[[package]]
 name = "beets-nohirescd"
 version = "0.1.5"
 source = { editable = "." }
 dependencies = [
-    { name = "beets" },
+    { name = "beets", version = "2.14.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11.5'" },
+    { name = "beets", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11.5'" },
 ]
 
 [package.dev-dependencies]
@@ -231,13 +265,34 @@ wheels = [
 name = "confuse"
 version = "2.2.1"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version < '3.11.5'",
+]
 dependencies = [
     { name = "pyyaml" },
-    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
+    { name = "typing-extensions" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/98/45/3ad821336a7953a2322e7e2d062488cfe179748725e5165117151b88a121/confuse-2.2.1.tar.gz", hash = "sha256:8e7600c3261852122eb5f17b24b06ab8e5437b21d6224853c1420c38ac469d3c", size = 52837, upload-time = "2026-07-19T14:56:24.289Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/7f/9c/65beb352015e520146b3debc9942cfbd5f6ec5aea7fdcedff2edc23954ab/confuse-2.2.1-py3-none-any.whl", hash = "sha256:0705a61938ae48d20c29fdb641f7dbd79aed5325bb7d0bd2df8a4dacb14de2ad", size = 28005, upload-time = "2026-07-19T14:56:22.94Z" },
+]
+
+[[package]]
+name = "confuse"
+version = "2.3.1"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.13'",
+    "python_full_version == '3.12.*'",
+    "python_full_version >= '3.11.5' and python_full_version < '3.12'",
+]
+dependencies = [
+    { name = "pyyaml" },
+    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/03/6a/e5d29ede8bbeceee09be1f23659ca321d0bd1c1b4449063a709e97bc3d38/confuse-2.3.1.tar.gz", hash = "sha256:b51cd33c36319cf8ab4bade81d16df3e7135af01ffa3f51a60e131b9d5156cd3", size = 7946745, upload-time = "2026-11-01T14:22:00.42Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/fe/d6/ceef2352759a3bebb81117bd7b4a495c1765d6f2c76e3d48ac74a21b673d/confuse-2.3.1-py3-none-any.whl", hash = "sha256:ad1372537f880de14a27c44b7ddace00f33fe435a2ee9c18693a34dedba86afe", size = 28142, upload-time = "2026-11-01T14:21:58.961Z" },
 ]
 
 [[package]]
@@ -663,7 +718,8 @@ name = "numpy"
 version = "2.4.6"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "python_full_version < '3.12'",
+    "python_full_version >= '3.11.5' and python_full_version < '3.12'",
+    "python_full_version < '3.11.5'",
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/d0/ad/fed0499ce6a338d2a03ebae59cd15093910c8875328855781952abf6c2fe/numpy-2.4.6.tar.gz", hash = "sha256:f3a3570c4a2a16746ac2c31a7c7c7b0c186b95ce902e33db6f28094ed7387dda", size = 20735807, upload-time = "2026-05-18T23:37:14.07Z" }
 wheels = [

@@ -37,7 +37,9 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       - name: Install dependencies
-        run: uv sync --python "${{ matrix.python-version }}"
+        run: uv sync --locked --python "${{ matrix.python-version }}"
+      - name: Check installed dependencies
+        run: uv pip check
       - name: Type check with mypy
         run: uv run mypy
       - name: Type check with Pyright
@@ -61,7 +63,9 @@ jobs:
 
       - name: Install dependencies with minimum Beets
         run: |
-          uv sync --python 3.11
+          uv sync --locked --python 3.11
           uv pip install "beets==2.13.0"
+      - name: Check installed dependencies
+        run: uv pip check
       - name: Run tests
         run: uv run --no-sync pytest
