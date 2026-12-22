@@ -130,7 +130,7 @@ wheels = [
 
 [[package]]
 name = "beets-nohirescd"
-version = "0.1.6"
+version = "0.1.7"
 source = { editable = "." }
 dependencies = [
     { name = "beets", version = "2.14.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11.5'" },
